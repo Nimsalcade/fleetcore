@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FleetCore — Trucking Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 3H15V16H1V3Z" stroke="#c77dff" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M15 7H19L23 11V16H15V7Z" stroke="#c77dff" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="5.5" cy="18.5" r="2.5" stroke="#c77dff" stroke-width="1.5"/>
+          <circle cx="18.5" cy="18.5" r="2.5" stroke="#c77dff" stroke-width="1.5"/>
+        </svg>
+      </span>
+      <span class="logo-text">FleetCore</span>
+    </div>
+    <div class="sidebar-company" id="sidebarCompany">My Fleet</div>
+    <ul class="nav-links">
+      <li>
+        <a href="#" class="nav-link active" data-section="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" data-section="loads">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 6h18M3 18h12"/></svg>
+          Loads
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" data-section="drivers">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Drivers
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" data-section="trucks">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 3H15V16H1V3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 7H19L23 11V16H15V7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="5.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+          Trucks
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" data-section="finances">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Finances
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" data-section="import">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Import
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" data-section="reports">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Reports
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" data-section="paystubs">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          Paystubs
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link" data-section="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </a>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      <span>v2.0.0</span>
+    </div>
+  </nav>
+
+  <!-- Sidebar backdrop (mobile) -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- Mobile Top Bar -->
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <span class="topbar-title">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 3H15V16H1V3Z" stroke="#c77dff" stroke-width="1.5" stroke-linejoin="round"/><path d="M15 7H19L23 11V16H15V7Z" stroke="#c77dff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="5.5" cy="18.5" r="2.5" stroke="#c77dff" stroke-width="1.5"/><circle cx="18.5" cy="18.5" r="2.5" stroke="#c77dff" stroke-width="1.5"/></svg>
+      FleetCore
+    </span>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- ═══════════════ DASHBOARD ═══════════════ -->
+    <section id="dashboard" class="section active">
+      <div class="section-header">
+        <h1 class="section-title">Dashboard</h1>
+        <span class="section-subtitle">Fleet overview and analytics</span>
+      </div>
+
+      <div class="stat-cards-grid">
+        <div class="stat-card stat-card--revenue">
+          <div class="stat-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <div class="stat-card__body">
+            <span class="stat-card__label">Total Revenue</span>
+            <span class="stat-card__value" id="totalRevenue">$0.00</span>
+          </div>
+        </div>
+        <div class="stat-card stat-card--expense">
+          <div class="stat-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+          </div>
+          <div class="stat-card__body">
+            <span class="stat-card__label">Total Expenses</span>
+            <span class="stat-card__value" id="totalExpenses">$0.00</span>
+          </div>
+        </div>
+        <div class="stat-card stat-card--profit">
+          <div class="stat-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="stat-card__body">
+            <span class="stat-card__label">Net Profit</span>
+            <span class="stat-card__value" id="netProfit">$0.00</span>
+          </div>
+        </div>
+        <div class="stat-card stat-card--trucks">
+          <div class="stat-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 3H15V16H1V3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 7H19L23 11V16H15V7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="5.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <div class="stat-card__body">
+            <span class="stat-card__label">Active Trucks</span>
+            <span class="stat-card__value" id="activeTrucks">0</span>
+          </div>
+        </div>
+        <div class="stat-card stat-card--loads">
+          <div class="stat-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 6h18M3 18h12"/></svg>
+          </div>
+          <div class="stat-card__body">
+            <span class="stat-card__label">Total Loads</span>
+            <span class="stat-card__value" id="totalLoads">0</span>
+            <span class="stat-card__meta" id="loadsBreakdown">0 completed · 0 in-transit · 0 pending</span>
+          </div>
+        </div>
+        <div class="stat-card stat-card--drivers">
+          <div class="stat-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="stat-card__body">
+            <span class="stat-card__label">Active Drivers</span>
+            <span class="stat-card__value" id="activeDrivers">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card chart-card">
+          <div class="card-header">
+            <h3 class="card-title">Revenue by Truck</h3>
+          </div>
+          <div class="chart-container">
+            <canvas id="revenueByTruckChart"></canvas>
+          </div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-header">
+            <h3 class="card-title">Monthly Trend (Last 6 Months)</h3>
+          </div>
+          <div class="chart-container">
+            <canvas id="monthlyTrendChart"></canvas>
+          </div>
+        </div>
+        <div class="card chart-card">
+          <div class="card-header">
+            <h3 class="card-title">Expense Breakdown</h3>
+          </div>
+          <div class="chart-container">
+            <canvas id="expenseBreakdownChart"></canvas>
+          </div>
+        </div>
+        <div class="card recent-card">
+          <div class="card-header">
+            <h3 class="card-title">Recent Transactions</h3>
+            <a href="#" class="card-action" data-section="finances">View all</a>
+          </div>
+          <div id="recentTransactions" class="recent-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ LOADS ═══════════════ -->
+    <section id="loads" class="section">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Loads</h1>
+          <span class="section-subtitle">Create and manage freight loads</span>
+        </div>
+        <button class="btn btn-primary" id="addLoadBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Load
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="loadSearch" class="search-input" placeholder="Search load number, city…">
+        </div>
+        <div class="filter-pills" id="loadStatusFilter">
+          <button class="pill active" data-status="all">All</button>
+          <button class="pill" data-status="pending">Pending</button>
+          <button class="pill" data-status="in-transit">In-Transit</button>
+          <button class="pill" data-status="completed">Completed</button>
+        </div>
+      </div>
+
+      <div class="card" id="loadsTableCard">
+        <div class="table-wrapper">
+          <table class="data-table" id="loadsTable">
+            <thead>
+              <tr>
+                <th>Load #</th>
+                <th>Route</th>
+                <th>Pickup</th>
+                <th>Delivery</th>
+                <th>Miles</th>
+                <th>Rate</th>
+                <th>Status</th>
+                <th>Driver</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="loadsTableBody"></tbody>
+          </table>
+        </div>
+        <div id="loadsEmptyState" class="empty-state" style="display:none;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h12"/></svg>
+          <p>No loads yet</p>
+          <span>Add your first load to get started</span>
+          <button class="btn btn-primary" onclick="Loads.openLoadModal(null)">Add Load</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ DRIVERS ═══════════════ -->
+    <section id="drivers" class="section">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Drivers</h1>
+          <span class="section-subtitle">Manage your drivers, CDL status, and truck assignments</span>
+        </div>
+        <button class="btn btn-primary" id="addDriverBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Driver
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="driverSearch" class="search-input" placeholder="Search drivers, CDL, phone…">
+        </div>
+      </div>
+
+      <div id="driverGrid" class="fleet-grid"></div>
+    </section>
+
+    <!-- ═══════════════ TRUCKS ═══════════════ -->
+    <section id="trucks" class="section">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Fleet Management</h1>
+          <span class="section-subtitle">Manage your trucks and driver assignments</span>
+        </div>
+        <button class="btn btn-primary" id="addTruckBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Truck
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="fleetSearch" class="search-input" placeholder="Search trucks, drivers, plates…">
+        </div>
+        <div class="filter-pills" id="statusFilter">
+          <button class="pill active" data-status="all">All</button>
+          <button class="pill" data-status="active">Active</button>
+          <button class="pill" data-status="idle">Idle</button>
+          <button class="pill" data-status="maintenance">Maintenance</button>
+        </div>
+      </div>
+
+      <div id="fleetGrid" class="fleet-grid"></div>
+    </section>
+
+    <!-- ═══════════════ FINANCES ═══════════════ -->
+    <section id="finances" class="section">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Finances</h1>
+          <span class="section-subtitle">Track revenue and expenses per truck</span>
+        </div>
+        <button class="btn btn-primary" id="addTransactionBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Transaction
+        </button>
+      </div>
+
+      <div class="finance-controls">
+        <div class="form-group" style="margin:0; flex:1; max-width:280px;">
+          <label class="form-label">Select Truck</label>
+          <select class="form-control truck-select" id="financeTruckSelect">
+            <option value="">— Select a truck —</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="financeSummaryStrip" class="summary-strip" style="display:none;">
+        <div class="summary-item">
+          <span class="summary-label">Truck Revenue</span>
+          <span class="summary-value success" id="truckRevenue">$0.00</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-item">
+          <span class="summary-label">Truck Expenses</span>
+          <span class="summary-value danger" id="truckExpenses">$0.00</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-item">
+          <span class="summary-label">Net Profit</span>
+          <span class="summary-value" id="truckNet">$0.00</span>
+        </div>
+      </div>
+
+      <div class="card" id="financeTableCard">
+        <div class="table-wrapper">
+          <table class="data-table" id="financeTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="financeTableBody"></tbody>
+          </table>
+        </div>
+        <div id="financeEmptyState" class="empty-state" style="display:none;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <p>No transactions yet</p>
+          <span>Add your first transaction or import from Excel/CSV</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ IMPORT ═══════════════ -->
+    <section id="import" class="section">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Import Data</h1>
+          <span class="section-subtitle">Import transactions from Excel or CSV files</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="drop-zone" id="dropZone">
+          <div class="drop-zone__content">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <p class="drop-zone__title">Drop your file here</p>
+            <p class="drop-zone__subtitle">Supports .xlsx, .xls, and .csv files</p>
+            <button class="btn btn-ghost" id="browseBtn">Browse Files</button>
+            <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="display:none;">
+          </div>
+        </div>
+      </div>
+
+      <div id="importMapper" style="display:none;">
+        <div class="card" id="fileInfoCard">
+          <div class="file-info">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c77dff" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <div>
+              <span class="file-info__name" id="importFileName">—</span>
+              <span class="file-info__meta" id="importFileMeta">—</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="clearImportBtn">Clear</button>
+          </div>
+        </div>
+
+        <div class="import-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Column Mapping</h3>
+              <span class="card-subtitle">Map your file columns to transaction fields</span>
+            </div>
+            <div class="mapper-table-wrapper">
+              <table class="mapper-table">
+                <thead>
+                  <tr>
+                    <th>Required Field</th>
+                    <th>Your Column</th>
+                    <th>Sample Value</th>
+                  </tr>
+                </thead>
+                <tbody id="mapperTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="mapper-options">
+              <div class="form-group">
+                <label class="form-label">Transaction Type Assignment</label>
+                <div class="radio-group" id="typeAssignmentGroup">
+                  <label class="radio-label">
+                    <input type="radio" name="typeAssign" value="auto" checked>
+                    <span>Auto-detect (positive = revenue, negative = expense)</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="typeAssign" value="column">
+                    <span>Use column mapping</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="typeAssign" value="all-revenue">
+                    <span>All rows = Revenue</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="typeAssign" value="all-expense">
+                    <span>All rows = Expense</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="importTruckSelect">Assign to Truck</label>
+                <select class="form-control truck-select" id="importTruckSelect">
+                  <option value="">— Select a truck —</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" id="confirmImportBtn" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Confirm Import
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Preview</h3>
+              <span class="card-subtitle" id="previewMeta">Showing first 10 rows</span>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table" id="previewTable">
+                <thead id="previewThead"></thead>
+                <tbody id="previewTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ REPORTS ═══════════════ -->
+    <section id="reports" class="section">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Reports</h1>
+          <span class="section-subtitle">Filter, analyze, and export your financial data</span>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-ghost" id="exportCsvBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+          <button class="btn btn-ghost" id="exportJsonBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export JSON
+          </button>
+        </div>
+      </div>
+
+      <div class="card filter-card">
+        <div class="filters-grid">
+          <div class="form-group">
+            <label class="form-label">From Date</label>
+            <input type="date" class="form-control" id="reportDateFrom">
+          </div>
+          <div class="form-group">
+            <label class="form-label">To Date</label>
+            <input type="date" class="form-control" id="reportDateTo">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Truck</label>
+            <select class="form-control truck-select" id="reportTruckSelect">
+              <option value="">All Trucks</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Type</label>
+            <select class="form-control" id="reportTypeSelect">
+              <option value="">All Types</option>
+              <option value="revenue">Revenue</option>
+              <option value="expense">Expense</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-control" id="reportCategorySelect">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button class="btn btn-primary" id="applyFiltersBtn">Apply Filters</button>
+          <button class="btn btn-ghost" id="resetFiltersBtn">Reset</button>
+        </div>
+      </div>
+
+      <div id="reportSummaryStrip" class="summary-strip" style="display:none;">
+        <div class="summary-item">
+          <span class="summary-label">Revenue</span>
+          <span class="summary-value success" id="reportRevenue">$0.00</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-item">
+          <span class="summary-label">Expenses</span>
+          <span class="summary-value danger" id="reportExpenses">$0.00</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-item">
+          <span class="summary-label">Net</span>
+          <span class="summary-value" id="reportNet">$0.00</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-item">
+          <span class="summary-label">Transactions</span>
+          <span class="summary-value" id="reportCount">0</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrapper">
+          <table class="data-table sortable-table" id="reportsTable">
+            <thead>
+              <tr>
+                <th class="sortable" data-col="date">Date <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-col="truck">Truck <span class="sort-icon">↕</span></th>
+                <th>Driver</th>
+                <th class="sortable" data-col="type">Type <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-col="category">Category <span class="sort-icon">↕</span></th>
+                <th>Description</th>
+                <th class="sortable" data-col="amount">Amount <span class="sort-icon">↕</span></th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="reportsTableBody"></tbody>
+          </table>
+        </div>
+        <div id="reportsEmptyState" class="empty-state" style="display:none;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <p>No transactions found</p>
+          <span>Try adjusting your filters</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ PAYSTUBS ═══════════════ -->
+    <section id="paystubs" class="section">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Paystubs</h1>
+          <span class="section-subtitle">Generate and manage driver pay statements</span>
+        </div>
+        <button class="btn btn-primary" id="generatePaystubBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          Generate Paystub
+        </button>
+      </div>
+
+      <div class="finance-controls">
+        <div class="form-group" style="margin:0; flex:1; max-width:280px;">
+          <label class="form-label">Filter by Driver</label>
+          <select class="form-control" id="paystubDriverFilter">
+            <option value="">All Drivers</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card" id="paystubsTableCard">
+        <div class="table-wrapper">
+          <table class="data-table" id="paystubsTable">
+            <thead>
+              <tr>
+                <th>Driver</th>
+                <th>Week</th>
+                <th>Loads</th>
+                <th>Miles</th>
+                <th>Gross Pay</th>
+                <th>Deductions</th>
+                <th>Net Pay</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="paystubsTableBody"></tbody>
+          </table>
+        </div>
+        <div id="paystubsEmptyState" class="empty-state" style="display:none;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <p>No paystubs yet</p>
+          <span>Generate a paystub for a driver to get started</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ SETTINGS ═══════════════ -->
+    <section id="settings" class="section">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Settings</h1>
+          <span class="section-subtitle">Configure your FleetCore application</span>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">General Settings</h3>
+          </div>
+          <div class="settings-form">
+            <div class="form-group">
+              <label class="form-label" for="settingCompanyName">Company Name</label>
+              <input type="text" class="form-control" id="settingCompanyName" placeholder="My Fleet">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="settingCurrency">Currency</label>
+              <select class="form-control" id="settingCurrency">
+                <option value="USD">USD — US Dollar</option>
+                <option value="EUR">EUR — Euro</option>
+                <option value="GBP">GBP — British Pound</option>
+                <option value="CAD">CAD — Canadian Dollar</option>
+                <option value="MXN">MXN — Mexican Peso</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Data Management</h3>
+          </div>
+          <div class="settings-actions">
+            <div class="settings-action-item">
+              <div>
+                <p class="settings-action-title">Export All Data</p>
+                <p class="settings-action-desc">Download a full backup of all trucks, drivers, loads, transactions, paystubs, and settings as JSON.</p>
+              </div>
+              <button class="btn btn-ghost" id="exportAllBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export
+              </button>
+            </div>
+            <div class="settings-action-item">
+              <div>
+                <p class="settings-action-title">Import Data</p>
+                <p class="settings-action-desc">Restore from a previously exported JSON backup. This will overwrite current data.</p>
+              </div>
+              <button class="btn btn-ghost" id="importDataBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Import
+              </button>
+              <input type="file" id="restoreFileInput" accept=".json" style="display:none;">
+            </div>
+            <div class="settings-action-item settings-action-item--danger">
+              <div>
+                <p class="settings-action-title">Reset All Data</p>
+                <p class="settings-action-desc">Permanently delete all trucks, drivers, loads, transactions, and paystubs. This action cannot be undone.</p>
+              </div>
+              <button class="btn btn-danger" id="resetDataBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Storage Usage</h3>
+          </div>
+          <div class="storage-info">
+            <div class="storage-bar-wrap">
+              <div class="storage-bar">
+                <div class="storage-bar__fill" id="storageBarFill"></div>
+              </div>
+              <span class="storage-bar__label" id="storageLabel">0 KB / 5 MB</span>
+            </div>
+            <div class="storage-stats">
+              <div class="storage-stat">
+                <span class="storage-stat__label">Trucks</span>
+                <span class="storage-stat__value" id="storageTruckCount">0</span>
+              </div>
+              <div class="storage-stat">
+                <span class="storage-stat__label">Drivers</span>
+                <span class="storage-stat__value" id="storageDriverCount">0</span>
+              </div>
+              <div class="storage-stat">
+                <span class="storage-stat__label">Loads</span>
+                <span class="storage-stat__value" id="storageLoadCount">0</span>
+              </div>
+              <div class="storage-stat">
+                <span class="storage-stat__label">Transactions</span>
+                <span class="storage-stat__value" id="storageTransCount">0</span>
+              </div>
+              <div class="storage-stat">
+                <span class="storage-stat__label">Paystubs</span>
+                <span class="storage-stat__value" id="storagePaystubCount">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">About FleetCore</h3>
+          </div>
+          <div class="about-info">
+            <div class="about-logo">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 3H15V16H1V3Z" stroke="#c77dff" stroke-width="1.5" stroke-linejoin="round"/><path d="M15 7H19L23 11V16H15V7Z" stroke="#c77dff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="5.5" cy="18.5" r="2.5" stroke="#c77dff" stroke-width="1.5"/><circle cx="18.5" cy="18.5" r="2.5" stroke="#c77dff" stroke-width="1.5"/></svg>
+              <span>FleetCore</span>
+            </div>
+            <p>Version 2.0.0</p>
+            <p class="text-muted">A comprehensive logistics trucking management system. Manage your fleet, drivers, loads, track finances, generate paystubs, and analyze performance — all in your browser.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════ MODALS ═══════════════ -->
+
+  <!-- Truck Modal -->
+  <div class="modal" id="truckModal">
+    <div class="modal-backdrop" data-close="truckModal"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="truckModalTitle">Add Truck</h2>
+        <button class="modal-close" data-close="truckModal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="truckForm" class="modal-body" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="truckNumber">Truck Number / ID <span class="required">*</span></label>
+            <input type="text" class="form-control" id="truckNumber" placeholder="e.g. TRUCK-001" required>
+            <span class="field-error" id="truckNumberError"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="licensePlate">License Plate</label>
+            <input type="text" class="form-control" id="licensePlate" placeholder="e.g. ABC-1234">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="truckModel">Truck Type</label>
+            <select class="form-control" id="truckModel">
+              <option value="Semi-Truck">Semi-Truck</option>
+              <option value="Box Truck">Box Truck</option>
+              <option value="Flatbed">Flatbed</option>
+              <option value="Tanker">Tanker</option>
+              <option value="Refrigerated">Refrigerated</option>
+              <option value="Dump Truck">Dump Truck</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="truckYear">Year</label>
+            <input type="number" class="form-control" id="truckYear" placeholder="e.g. 2020" min="1980" max="2026">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <div class="radio-group radio-group--inline">
+            <label class="radio-label">
+              <input type="radio" name="truckStatus" value="active" checked>
+              <span class="radio-badge radio-badge--active">Active</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="truckStatus" value="idle">
+              <span class="radio-badge radio-badge--idle">Idle</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="truckStatus" value="maintenance">
+              <span class="radio-badge radio-badge--maintenance">Maintenance</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="truckNotes">Notes</label>
+          <textarea class="form-control" id="truckNotes" rows="3" placeholder="Additional notes…"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="truckModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveTruckBtn">Save Truck</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Driver Modal -->
+  <div class="modal" id="driverModal">
+    <div class="modal-backdrop" data-close="driverModal"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="driverModalTitle">Add Driver</h2>
+        <button class="modal-close" data-close="driverModal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="driverForm" class="modal-body" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="driverFirstName">First Name <span class="required">*</span></label>
+            <input type="text" class="form-control" id="driverFirstName" placeholder="First name" required>
+            <span class="field-error" id="driverFirstNameError"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="driverLastName">Last Name <span class="required">*</span></label>
+            <input type="text" class="form-control" id="driverLastName" placeholder="Last name" required>
+            <span class="field-error" id="driverLastNameError"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="driverPhone">Phone</label>
+            <input type="tel" class="form-control" id="driverPhone" placeholder="e.g. 555-123-4567">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="driverEmail">Email</label>
+            <input type="email" class="form-control" id="driverEmail" placeholder="driver@example.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="driverCdlNumber">CDL Number</label>
+            <input type="text" class="form-control" id="driverCdlNumber" placeholder="CDL license number">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="driverCdlExpiry">CDL Expiry Date</label>
+            <input type="date" class="form-control" id="driverCdlExpiry">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="driverRatePerMile">Rate Per Mile ($)</label>
+          <input type="number" class="form-control" id="driverRatePerMile" placeholder="0.450" min="0" step="0.001">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="driverNotes">Notes</label>
+          <textarea class="form-control" id="driverNotes" rows="2" placeholder="Additional notes…"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="driverModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Driver</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Load Modal -->
+  <div class="modal" id="loadModal">
+    <div class="modal-backdrop" data-close="loadModal"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="loadModalTitle">Add Load</h2>
+        <button class="modal-close" data-close="loadModal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="loadForm" class="modal-body" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="loadNumber">Load Number <span class="required">*</span></label>
+          <input type="text" class="form-control" id="loadNumber" placeholder="e.g. LOAD-001" required>
+          <span class="field-error" id="loadNumberError"></span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="loadPickupCity">Pickup City</label>
+            <input type="text" class="form-control" id="loadPickupCity" placeholder="Chicago">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loadPickupState">Pickup State</label>
+            <input type="text" class="form-control" id="loadPickupState" placeholder="IL" maxlength="3">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="loadDeliveryCity">Delivery City</label>
+            <input type="text" class="form-control" id="loadDeliveryCity" placeholder="Dallas">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loadDeliveryState">Delivery State</label>
+            <input type="text" class="form-control" id="loadDeliveryState" placeholder="TX" maxlength="3">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="loadPickupDateTime">Pickup Date/Time</label>
+            <input type="datetime-local" class="form-control" id="loadPickupDateTime">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loadDeliveryDateTime">Delivery Date/Time</label>
+            <input type="datetime-local" class="form-control" id="loadDeliveryDateTime">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="loadTotalMiles">Total Miles</label>
+            <input type="number" class="form-control" id="loadTotalMiles" placeholder="0" min="0" step="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loadRateAmount">Rate Amount ($)</label>
+            <input type="number" class="form-control" id="loadRateAmount" placeholder="0.00" min="0" step="0.01">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="loadStatus">Status</label>
+            <select class="form-control" id="loadStatus">
+              <option value="pending">Pending</option>
+              <option value="in-transit">In-Transit</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loadDriverSelect">Assign Driver</label>
+            <select class="form-control driver-select" id="loadDriverSelect">
+              <option value="">— Select a driver —</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="loadModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Load</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Assign Driver to Truck Modal -->
+  <div class="modal" id="assignDriverModal">
+    <div class="modal-backdrop" data-close="assignDriverModal"></div>
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="assignDriverModalTitle">Assign Driver to Truck</h2>
+        <button class="modal-close" data-close="assignDriverModal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="assignDriverForm" class="modal-body" novalidate>
+        <input type="hidden" id="assignDriverTruckId">
+        <div class="form-group">
+          <label class="form-label" for="assignDriverSelect">Select Driver</label>
+          <select class="form-control" id="assignDriverSelect">
+            <option value="">— Select a driver —</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="assignDriverModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Assign Driver</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Assign Truck to Driver Modal -->
+  <div class="modal" id="assignTruckModal">
+    <div class="modal-backdrop" data-close="assignTruckModal"></div>
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="assignTruckModalTitle">Assign Truck to Driver</h2>
+        <button class="modal-close" data-close="assignTruckModal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="assignTruckForm" class="modal-body" novalidate>
+        <input type="hidden" id="assignTruckDriverId">
+        <div class="form-group">
+          <label class="form-label" for="assignTruckSelect">Select Truck</label>
+          <select class="form-control" id="assignTruckSelect">
+            <option value="">— Select a truck —</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="assignTruckModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Assign Truck</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Generate Paystub Modal -->
+  <div class="modal" id="generatePaystubModal">
+    <div class="modal-backdrop" data-close="generatePaystubModal"></div>
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-header">
+        <h2 class="modal-title">Generate Paystub</h2>
+        <button class="modal-close" data-close="generatePaystubModal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="generatePaystubDriverSelect">Driver <span class="required">*</span></label>
+          <select class="form-control" id="generatePaystubDriverSelect">
+            <option value="">— Select a driver —</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pay Period (Last 7 Days)</label>
+          <p class="form-control" style="color:var(--text-secondary);cursor:default;" id="generatePaystubWeekRange">—</p>
+        </div>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:4px;">
+          Gross pay is calculated from completed loads within this period using the driver's rate per mile.
+        </p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="generatePaystubModal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="confirmGeneratePaystubBtn">Generate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deduction Modal -->
+  <div class="modal" id="deductionModal">
+    <div class="modal-backdrop" data-close="deductionModal"></div>
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-header">
+        <h2 class="modal-title">Add Deduction</h2>
+        <button class="modal-close" data-close="deductionModal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="deductionForm" class="modal-body" novalidate>
+        <input type="hidden" id="deductionPaystubId">
+        <div class="form-group">
+          <label class="form-label" for="deductionDescription">Description <span class="required">*</span></label>
+          <input type="text" class="form-control" id="deductionDescription" placeholder="e.g. Health Insurance, Fuel Advance" required>
+          <span class="field-error" id="deductionDescriptionError"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="deductionAmount">Amount ($) <span class="required">*</span></label>
+          <input type="number" class="form-control" id="deductionAmount" placeholder="0.00" min="0.01" step="0.01" required>
+          <span class="field-error" id="deductionAmountError"></span>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="deductionModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Deduction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Paystub Detail Modal -->
+  <div class="modal" id="paystubDetailModal">
+    <div class="modal-backdrop" data-close="paystubDetailModal"></div>
+    <div class="modal-dialog modal-dialog--lg">
+      <div class="modal-header">
+        <h2 class="modal-title">Pay Statement</h2>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn btn-ghost btn-sm" id="printPaystubBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print
+          </button>
+          <button class="modal-close" data-close="paystubDetailModal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body" id="paystubDetailContent">
+      </div>
+    </div>
+  </div>
+
+  <!-- Transaction Modal -->
+  <div class="modal" id="transactionModal">
+    <div class="modal-backdrop" data-close="transactionModal"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="transactionModalTitle">Add Transaction</h2>
+        <button class="modal-close" data-close="transactionModal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="transactionForm" class="modal-body" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="transactionTruck">Truck <span class="required">*</span></label>
+            <select class="form-control truck-select" id="transactionTruck" required>
+              <option value="">— Select a truck —</option>
+            </select>
+            <span class="field-error" id="transactionTruckError"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="transactionDate">Date <span class="required">*</span></label>
+            <input type="date" class="form-control" id="transactionDate" required>
+            <span class="field-error" id="transactionDateError"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Type <span class="required">*</span></label>
+          <div class="type-toggle">
+            <button type="button" class="type-toggle__btn type-toggle__btn--revenue active" data-type="revenue">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+              Revenue
+            </button>
+            <button type="button" class="type-toggle__btn type-toggle__btn--expense" data-type="expense">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/></svg>
+              Expense
+            </button>
+          </div>
+          <input type="hidden" id="transactionType" value="revenue">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="transactionCategory">Category <span class="required">*</span></label>
+            <select class="form-control" id="transactionCategory" required>
+            </select>
+            <span class="field-error" id="transactionCategoryError"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="transactionAmount">Amount ($) <span class="required">*</span></label>
+            <input type="number" class="form-control" id="transactionAmount" placeholder="0.00" min="0.01" step="0.01" required>
+            <span class="field-error" id="transactionAmountError"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="transactionDescription">Description</label>
+          <input type="text" class="form-control" id="transactionDescription" placeholder="Brief description…">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="transactionNotes">Notes</label>
+          <textarea class="form-control" id="transactionNotes" rows="2" placeholder="Additional notes…"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="transactionModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveTransactionBtn">Save Transaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal" id="confirmModal">
+    <div class="modal-backdrop" data-close="confirmModal"></div>
+    <div class="modal-dialog modal-dialog--sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirmModalTitle">Confirm Action</h2>
+        <button class="modal-close" data-close="confirmModal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" class="confirm-message"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="confirmModal">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmModalOkBtn">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/fleet.js"></script>
+  <script src="js/drivers.js"></script>
+  <script src="js/loads.js"></script>
+  <script src="js/finance.js"></script>
+  <script src="js/paystubs.js"></script>
+  <script src="js/import.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>
